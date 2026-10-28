@@ -55,14 +55,19 @@ class ClientApp(Subscriber):
         self.__config = configparser.ConfigParser()
         self.__config.read(configPath)
 
-        #Connection info for connecting to the ROV
-        if self.__config['ROV_CONNECTION']['FakeHardware']:
-            host = str(self.__config['ROV_CONNECTION']['FakeHost'])
-        else: 
-            host = str(self.__config['ROV_CONNECTION']['Host'])
-        port = int(self.__config['ROV_CONNECTION']['Port'])
+        # Connection info for connecting to the ROV
+        if self.__config.getboolean('ROV_CONNECTION', 'FakeHardware'):
+            host = self.__config['ROV_CONNECTION']['FakeHost']
+            print("Using Fake Host")
+        else:
+            host = self.__config['ROV_CONNECTION']['Host']
+
+        port = self.__config.getint('ROV_CONNECTION', 'Port')
+
+        print("PORT: " + str(port) + " Host: " + str(host))
         self.__window.addLog("PORT: " + str(port) + " Host: " + str(host))
         #The connection to the ROV
+        #host="192.168.10.100"
         self.__serverConnection = SocketConnection(host=host, port=port)
 
         self.__window.Window.protocol("WM_DELETE_WINDOW", self.onclosewindow)

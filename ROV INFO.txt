@@ -1,0 +1,43 @@
+Hostname: ROV
+Username: admin
+Password: D!v3r
+
+Network:
+SSID: N/A
+Password: N/A
+SSH: Enabled(password authentication)
+Ethernet: Enabled(static ip)
+IP addr: 192.168.10.100
+
+
+
+* ensure your ethernet ip on laptop is manually set to 192.168.10.x and subnet mask 255.255.255.0
+
+
+
+
+
+************************************misc commands:
+ssh <user>@<ip addr> ----------------------------- # ssh into terminal from pc
+exit --------------------------------------------- # close ssh connection
+ip addr ------------------------------------------ # get other ip info
+hostname -I -------------------------------------- # get ip addr
+nano <filename> ---------------------------------- # open nano editor
+scp <file> <user>@<ip addr>:<dest path> ---------- # send file to pi from pc terminal
+scp <user>@<ip addr>:<file path> <dest path> ----- # get file from pi to pc from pc terminal
+scp -r <folder> <user>@<ip addr>:<dest path> ----- # send whole folder to pi
+sudo shutdown now ---------------------------------# power down the pi immediately
+sudo shutdown -------------------------------------# power down the pi after timer(i think 1min)
+
+
+
+**************************************navigation:
+pwd ------------------------------------------# print current directory
+ls -------------------------------------------# list files in current directory
+ls -la ---------------------------------------# detailed listing
+cd <folder> ----------------------------------# change directory
+mkdir <folder name> --------------------------# make new folder
+rm <file> ------------------------------------# remove file
+rm -r <folder> -------------------------------# remove folder(use with extreme caution)
+cp <file> <newfile> --------------------------# copy a file
+mv <oldpath> <newpath> -----------------------# Move a file(can also be used to rename files)

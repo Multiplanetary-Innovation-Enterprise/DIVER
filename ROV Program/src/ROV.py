@@ -20,7 +20,7 @@ class ROV:
         self.__config = config
 
         #Used to determine which controller to use
-        if self.__config['Testing']['FakeHardware'].lower() == "true":
+        if self.__config.getboolean('Testing','FakeHardware'):
             print("Testing mode! Hardware is being faked with a dummy controller")
             self.__controller = DummyController()
         else:

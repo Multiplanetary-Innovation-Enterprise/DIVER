@@ -1,0 +1,11 @@
+----------------------------- Adding Sensors --------------------------
+To add sensors for logging, you must first make sure the sensor exists 
+in ROV Program/src/components/sensors. Then add the necessary getter
+method(s) in ROV Program/src/subsystems/SensorSubsystem.py, as well as
+ROV Program/src/collectors/SensorDataCollector.
+
+----------------------------- Testing Locally -------------------------
+If you are testing the ClientApp and ROVApp on your local device 
+(laptop, probably), you will need to put your local IP into the Client
+config.ini file at 'Client Program'/config.ini under FakeHost.
+You can find your local IP using hostname -I

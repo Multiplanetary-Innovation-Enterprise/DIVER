@@ -236,7 +236,8 @@ class UI(Subscriber):
             self.Window.after(1000, self.startDummyData)
 
     def startMainLoop(self):
-        self.startVideo()
+        #TODO: Troubleshoot camera feed preventing UI from starting and uncomment this
+        #self.startVideo()
         self.startTrackingDisplays()
         #insert dummy data for UI testing
         self.startDummyData()
@@ -251,7 +252,7 @@ class UI(Subscriber):
     def startVideo(self) ->  None:
         
         #pulls a frame as an image
-        _, self.frame = self.camfeed.read()
+        #_, self.frame = self.camfeed.read()
         #Converts image to the proper colors for display
         self.displayableImage = cv2.cvtColor(self.frame,cv2.COLOR_BGR2RGBA)
 

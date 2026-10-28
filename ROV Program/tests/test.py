@@ -10,7 +10,7 @@ time.sleep(1)
 
 pi = pigpio.pi();
 # pi.set_servo_pulsewidth(4, 3000)
-# print(pi.get_servo_pulsewidth(4))
+# print(pi.get_pigpiodservo_pulsewidth(4))
 
 light = SubseaLight(pi, 4)
 
