@@ -119,31 +119,35 @@ class ControllerInput(Input):
                 elif controller.get_axis(pygame.CONTROLLER_AXIS_RIGHTY) < self.MIN_JOYSTICK * .5:
                     self.pitchDown(None)
                     isMoveZ = True
-                else:
-                    isMoveZ = False
 
-                #The bumpers control surface and dive
-                if controller.get_button(pygame.CONTROLLER_BUTTON_LEFTSHOULDER):
+                # Note: Originally the attitute and surface/dive were seperated,
+                #       not sure why, restore this if necessary. -Alex
+                #else:
+                #    isMoveZ = False
+
+                #The bumpers control surface and dive (make this an if instead of elif when you restore the split above)
+                elif controller.get_button(pygame.CONTROLLER_BUTTON_LEFTSHOULDER):
                     self.down(None)
                     isMoveZ = True
                 elif controller.get_button(pygame.CONTROLLER_BUTTON_RIGHTSHOULDER):
                     self.up(None)
                     isMoveZ = True
                 else:
+                    self.stopZ(None)
                     isMoveZ = False
 
                 #Checks if a movement in the Z axis message has been sent, if so,
                 #the ROV is no longer stopped in that direction
-                if isMoveZ:
-                    isStoppedZ = False
+                #if isMoveZ:
+                #    isStoppedZ = False
 
                 #Sends the stop Z movement message if no Z axis movement command has been sent
                 #and if the stop Z message has not been sent yet
-                if not isMoveZ and not isStoppedZ:
-                    #The stop XY message was sent
-                    isStoppedZ = True
+                #if not isMoveZ and not isStoppedZ:
+                #    #The stop XY message was sent
+                #    isStoppedZ = True
 
-                    self.stopZ(None)
+                #    self.stopZ(None)
 
 
                 #Illumination Controls
