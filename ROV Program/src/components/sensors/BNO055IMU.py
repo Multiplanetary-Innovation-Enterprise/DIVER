@@ -6,16 +6,19 @@ except ImportError:
 try:
     import board
 except ImportError:
+    print("[BNO055IMU] Simulator board active")
     import pc_wrappers.simulator_board as board
 
 try:    
     import busio
 except ImportError:
+    print("[BNO055IMU] Simulator busio active")
     import pc_wrappers.simulator_busio as busio
 
 try:
     import adafruit_bno055
 except ImportError:
+    print("[BNO055IMU] Simulator adafruit_bno055 active")
     import pc_wrappers.simulator_adafruit_bno055 as adafruit_bno055
 
 from components.sensors.IMUData import IMUData
@@ -27,12 +30,24 @@ class BNO055IMU(IMU):
     __sensor = None #The IMU sensor
 
     def __init__(self):
+        print("[BNO055IMU] INITIALIZING IMU SENSOR")
         #Attempts to connect to the IMU: modified 11/11/23
         try:
-            #BEFORE YOU TRY EDITING THIS: The other pair of I2C pins on the Pi is burnt out, so do not use it
-            board.SDA = 0
-            board.SCL = 1
+
+            # You cannot override the gpio pins for SDA and SCL like this. Use the defaults
+            # The defaults are physical pins 3 (SDA) and 5 (SCL)
+            #board.SDA = 0
+            #board.SCL = 1
             i2c = busio.I2C(board.SCL,board.SDA)
+
+            print("[BNO055IMU] SCANNING FOR I2C ID's WOAH")
+            theMap = map(str, i2c.scan())
+            print("[BNO055IMU] DONE SCANNING FOR I2C ID's WOAH")
+
+            #DEBUGGING: Test for what devices are registering on the I2C bus
+            # REMOVE WHEN NOT NEEDED
+            print(f"[BNO055IMU] I2C Device ID's found: {', '.join(theMap)}")
+            
             #i2c = board.I2C()
             #^ formally I2C(0, mode=I2C.MASTER, baudrate=1000000), but this doesn't work since
             #the libraries got updated
@@ -40,8 +55,14 @@ class BNO055IMU(IMU):
             self._isConnected = True
         except ValueError:
             self._isConnected = False
-            print("Failed to Detect IMU sensor")
-
+            print("[BNO055IMU] ValueError: Failed to Detect IMU sensor")       
+        except OSError:
+            self._isConnected = False
+            print("[BNO055IMU] OSError: Failed to Detect IMU sensor")
+        except RuntimeError:
+            self._isConnected = False
+            print("[BNO055IMU] RuntimeError: Failed to Detect IMU sensor")
+           
 
     #Gets all of the data from the IMU sensor
     def getSensorData(self) -> IMUData:

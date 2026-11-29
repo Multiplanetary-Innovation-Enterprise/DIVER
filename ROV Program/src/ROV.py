@@ -6,6 +6,7 @@ from subsystems.PropulsionSubsystem import PropulsionSubsystem
 from subsystems.IlluminationSubsystem import IlluminationSubsystem
 from subsystems.SensorSubsystem import SensorSubsystem
 from subsystems.VisionSubsystem import VisionSubsystem
+from subsystems.CollectionSubsystem import CollectionSubsystem
 
 #Represents the ROV and all the subsystems that it encompasses
 class ROV:
@@ -14,6 +15,7 @@ class ROV:
     __illuminationSystem:IlluminationSubsystem = None #The lightings subsystem
     __sensorSystem:SensorSubsystem = None             #The sensor subsystem
     __visionSystem:VisionSubsystem = None             #The vision subsytem
+    __collectionSystem:CollectionSubsystem = None     #The water sample collection subsystem
     __config = None                                   #The configuration file
 
     def __init__(self, config):
@@ -30,6 +32,7 @@ class ROV:
         self.__illuminationSystem = IlluminationSubsystem(self.__controller, self.__config)
         self.__sensorSystem = SensorSubsystem(self.__controller, self.__config)
         self.__visionSystem = VisionSubsystem(self.__controller, self.__config)
+        self.__collectionSystem = CollectionSubsystem(self.__controller, self.__config)
 
     #Gets the propulsion subsystem
     def getPropSystem(self) -> PropulsionSubsystem:

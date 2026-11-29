@@ -30,9 +30,8 @@ class MCP9808TempSensor(TempSensor):
         super().__init__(tempUnit)
         #Attempts to connect to the Temp Sensor
         try:
-            #BEFORE YOU TRY EDITING THIS: The other pair of I2C pins on the Pi is burnt out, so do not use it
-            board.SDA = 0
-            board.SCL = 1
+            #board.SDA = 0
+            #board.SCL = 1
             i2c = busio.I2C(board.SCL,board.SDA)
             self.__sensor = adafruit_mcp9808.MCP9808(i2c)
             self._isConnected = True

@@ -102,15 +102,15 @@ class ControllerInput(Input):
 
                 #Checks if a movement in the XY axis message has been sent, if so,
                 #the ROV is no longer stopped in that direction
-                #if isMoveXY:
-                #    isStoppedXY = False
+                if not isMoveXY:
+                    isStoppedXY = False
 
                 #Sends the stop XY plane movement message if no movement command has been sent
                 #and if the stop XY message has not been sent yet
-                #if not isMoveXY and not isStoppedXY:
+                if not isMoveXY and not isStoppedXY:
                     #The stop XY message was sent
-                #    isStoppedXY = True
-                #    self.stopXY(None)
+                    isStoppedXY = True
+                    self.stopXY(None)
 
                 #Bottom right joystick controls attitude
                 if controller.get_axis(pygame.CONTROLLER_AXIS_RIGHTY) > self.MAX_JOYSTICK * .5:
